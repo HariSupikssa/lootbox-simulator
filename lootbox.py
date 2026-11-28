@@ -41,15 +41,17 @@ items = {
             "Eternal Orb": 250
         }
     }
-player_Choice = True
-player_currency = 100
+play_game = (input("\nPlay game(Type Y/N)\n1.Yes\n2.No\n"))
+player_Choice = True if play_game.upper()=='Y' else False
+if player_Choice:
+    player_currency = 100
 while player_Choice:
-    play_game = (input("\nPlay game(Type Y/N)\n1.Yes\n2.No\n"))
+    # play_game = (input("\nPlay game(Type Y/N)\n1.Yes\n2.No\n"))
     
-    player_Choice = True if play_game.upper()=='Y' else False
+    # player_Choice = True if play_game.upper()=='Y' else False
     if not player_Choice:
         break
-    optionsLootOrSell = input("1. Loot\n2. Sell\n").upper()
+    optionsLootOrSell = input("1. Loot\n2. Sell\n3. View\n4. Quit\n").upper()
 
     
     if optionsLootOrSell == "L":
@@ -81,6 +83,13 @@ while player_Choice:
             
             player1.append(current_loot)
             print(player1)
+    elif optionsLootOrSell=="S":
+        pass
+    elif optionsLootOrSell=="V":
+        pass
+    else:
+        player_Choice=False
+        
     
     
     
