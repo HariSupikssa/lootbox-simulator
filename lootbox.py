@@ -57,9 +57,9 @@ if player_Choice:
     
     if old_or_new_player==1:
         player_name = input("Please enter your name:\t")
-        players.update({player_name:{"player_currency": 100}})
+        players[player_name] = {"player_currency": 100, "inventory": {}}
         print(f'Welcome {player_name}!')
-        print(players)
+        print(players[player_name])
         
     else:
         player_count = 0 #list the player names
@@ -90,7 +90,6 @@ while player_Choice:
                 print(player["player_currency"])
                 loot_type = random.choices(loot_classes, [60, 25, 10, 5], k=1)[0]
                 print(loot_type)
-                #items=>Rarity=>item_name: price
                 loot_items = items[loot_type].keys()
                 loot_item_chosen = random.choice(list(loot_items))
                 print(f'loot_item_chosen: {loot_item_chosen}')
