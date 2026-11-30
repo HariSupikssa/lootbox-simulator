@@ -1,16 +1,3 @@
-# players = {
-#     "Aled": {
-#         {"player_currency" : 100},
-#         {
-#                 "name": "Frost Blade",
-#                 "price": 60,
-#                 "rarity": "Epic",
-#                 "quantity": 1
-      
-#           }
-#         }
-# }
-# import loot_classes, items from inventory
 from inventory import loot_classes, items
 import random
 
@@ -25,7 +12,7 @@ def load_game(players, player_Choice):
             player_name = input("Please enter your name:\t")
             players.update({player_name:{"player_currency": 100, "inventory":{}}})
             print(f'Welcome {player_name}!')
-            print(players)
+            # print(players)
         else:
             player_count = 0 #list the player names
             for name in list(players.keys()):
@@ -46,15 +33,14 @@ def loot(players, player_name):
                 
     else:
         player["player_currency"]-=10
-        print(player["player_currency"])
         loot_type = random.choices(loot_classes, [60, 25, 10, 5], k=1)[0]
         # print(loot_type)
         loot_items = items[loot_type].keys()
         loot_item_chosen = random.choice(list(loot_items))
         print(f'loot_item_chosen: {loot_item_chosen}')
-        # item_exists = False
-        # print(player)
-        print(player["inventory"])
+        print(f'currency remaining: {player["player_currency"]}')
+
+        # print(player["inventory"])
         player_inventory = player["inventory"]
         for item in player_inventory.keys():
             if item == loot_item_chosen:
@@ -66,6 +52,41 @@ def loot(players, player_name):
                 "rarity" :loot_type,
                 "quantity" : 1
             }
+            for key, value in list(current_loot.items()):
+                print(f'{key}:{value}')
             player_inventory[loot_item_chosen]=(current_loot)
-            print(player_inventory.items())
+            # print(player_inventory.items())
     return players
+
+def sell(players, player_name):
+    player = players[player_name]
+    print(f'{player_name}\nCurrency: {player["player_currency"]}')
+    print('Item name\tPrice\tRarity\tQuantity')
+    for item, item_properties in list(player["inventory"].items()):
+        if item_properties.get("quantity")>1:
+            print(f'{item}\t', end = "")
+            for item_property in list(item_properties.values()):
+                print(f'{item_property}\t', end = "")
+            print()
+    print("selling duplicates")
+    for item, item_properties in list(player["inventory"].items()):
+        item_quantity = item_properties.get("quantity")
+        if item_quantity>1:
+            player["player_currency"] += (item_quantity-1)*item_properties.get("price")
+            player["inventory"][item]["quantity"]= 1
+            print(f'{item}\t', end = "")
+            for item_property in list(item_properties.values()):
+                print(f'{item_property}\t', end = "")
+            print()
+    return players
+    
+def view(player, player_name):
+    print(f'{player_name}\nCurrency: {player["player_currency"]}')
+    print('Item name\tPrice\tRarity\tQuantity')
+
+    for item, item_properties in list(player["inventory"].items()):
+        print(f'{item}\t', end = "")
+        for item_property in list(item_properties.values()):
+            print(f'{item_property}\t', end = "")
+        print()
+    
