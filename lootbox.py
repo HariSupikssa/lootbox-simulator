@@ -9,7 +9,7 @@ players = {
                     {
                         "price": 60,
                         "rarity": "Epic",
-                        "quantity": 1
+                        "quantity": 5
                     }
             }
           }
@@ -78,11 +78,11 @@ while player_Choice:
         break
     optionsLootOrSell = input("Would you like to\n1. Loot\n2. Sell\n3. View\n4. Quit\n").upper()
     player = players[player_name]
-    player_currency = player["player_currency"]
-    print(f'currency remaining: {player_currency}')
+    # player_currency = player["player_currency"]
+    print(f'currency remaining: {player["player_currency"]}')
     match optionsLootOrSell:
         case "L":
-            if player_currency<10:
+            if player["player_currency"]<10:
                 print("Not enough currency, check if you can sell something")
                 
             else:
@@ -98,6 +98,7 @@ while player_Choice:
                 print(player["inventory"])
                 player_inventory = player["inventory"]
                 
+            
                 for item in player_inventory.keys():
                     if item == loot_item_chosen:
                         player_inventory[item]["quantity"]+=1
@@ -113,24 +114,39 @@ while player_Choice:
                     
                         
         case "S":
-            print(f'{player_name}\nCurrency: {player_currency}')
+            print(f'{player_name}\nCurrency: {player["player_currency"]}')
             print('Item name\tPrice\tRarity\tQuantity')
-            pass
-        case "V":
-            print(f'{player_name}\nCurrency: {player_currency}')
-            print('Item name\tPrice\tRarity\tQuantity')
+            for item, item_properties in list(player["inventory"].items()):
+                if item_properties.get("quantity")>1:
+                    print(f'{item}\t', end = "")
+                    for item_property in list(item_properties.values()):
+                        print(f'{item_property}\t', end = "")
+                    print()
+            print("selling duplicates")
+            for item, item_properties in list(player["inventory"].items()):
+                item_quantity = item_properties.get("quantity")
+                if item_quantity>1:
+                    player["player_currency"] += (item_quantity-1)*item_properties.get("price")
+                    player["inventory"][item]["quantity"]= 1
+                    print(f'{item}\t', end = "")
+                    for item_property in list(item_properties.values()):
+                        print(f'{item_property}\t', end = "")
+                    print()
             
-            #0=> player currency, len(player) when player_item_count=1 is 2
-            for item in range(1,len(player)):
-                for item_property in list(player[item].values()):
+            
+                    
+            
+
+        case "V":
+            print(f'{player_name}\nCurrency: {player["player_currency"]}')
+            print('Item name\tPrice\tRarity\tQuantity')
+
+            for item, item_properties in list(player["inventory"].items()):
+                print(f'{item}\t', end = "")
+                for item_property in list(item_properties.values()):
                     print(f'{item_property}\t', end = "")
                 print()
-            # print(list(player[i].values()))
-            # print()
-            
-            
-            # print(list(player[1].values()))
-            # print(player[1])
+
         case _:
             player_Choice=False
         
