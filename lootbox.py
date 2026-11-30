@@ -98,19 +98,13 @@ while player_Choice:
                 print(player)
                 print(player["inventory"])
                 player_inventory = player["inventory"]
-              
-                for i in range(1,len(player)):
-                    if loot_item_chosen in list(player_inventory.keys()):
-                        item_exists = True
-                        item_index = i
+                
+                for item in player_inventory.keys():
+                    if item == loot_item_chosen:
+                        player_inventory[item]["quantity"]+=1
                         break
-                if item_exists:
-                        print(player_inventory[loot_item_chosen]["quantity"])
-                        player_inventory[loot_item_chosen]["quantity"]+= 1
-                        print(player_inventory[loot_item_chosen]["quantity"])
                 else:
                     current_loot={
-                        # "name":loot_item_choosen,
                         "price": items[loot_type][loot_item_chosen],
                         "rarity" :loot_type,
                         "quantity" : 1
@@ -118,6 +112,7 @@ while player_Choice:
                     player_inventory[loot_item_chosen]=(current_loot)
                     print(player_inventory.items())
                     
+                        
         case "S":
             print(f'{player_name}\nCurrency: {player_currency}')
             print('Item name\tPrice\tRarity\tQuantity')
