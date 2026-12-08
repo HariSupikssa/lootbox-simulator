@@ -9,15 +9,21 @@ def load_game(players, player_Choice):
         old_or_new_player = int(input())
         
         if old_or_new_player==1:
-            player_name = input("Please enter your name:\t")
+            while True:
+                player_name = input("Please enter your name:\t").strip()
+                if not player_name:
+                    print("Name can't be empty")
+                elif player_name in players.keys() or player_name=="":
+                    print(f'Username already exists, choose another one.')
+                else:
+                    break
             players.update({player_name:{"player_currency": 100, "inventory":{}}})
             print(f'Welcome {player_name}!')
             # print(players)
         else:
             player_count = 0 #list the player names
-            for name in list(players.keys()):
-                
-                print(f"{player_count+1}. {name}")
+            for index, name in enumerate(players.keys(), start =1):
+                print(f"{index}. {name}")
             
             choose_player = int(input("Choose player:"))
             player_name = list(players.keys())[choose_player-1]
@@ -29,6 +35,11 @@ def loot(players, player_name):
     loot_box_list = list(loot_boxes.items())
     print(loot_boxes)
     box_chosen = int(input("Choose the loot box to open:"))
+
+    if not box_chosen in range(1, 5):
+        print("Choose a valid lootbox")
+        return players
+
     player = players[player_name]
     # print(player)
     # print(loot_box_list[box_chosen])
