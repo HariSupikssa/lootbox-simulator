@@ -37,13 +37,3 @@ while player_Choice:
             player_functions.view(player, player_name)
         case _:
             player_Choice=False
-        
-    
-    
-    
-
-    
-
-
-
-

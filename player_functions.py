@@ -25,21 +25,42 @@ def load_game(players, player_Choice):
         return [players, player_name]
 
 def loot(players, player_name):
-    # player_currency = player["player_currency"]
+    loot_boxes = {'Free' : 0, 'Standard' : 20, 'Deluxe' : 50, 'Artisian' : 90}
+    loot_box_list = list(loot_boxes.items())
+    print(loot_boxes)
+    box_chosen = int(input("Choose the loot box to open:"))
     player = players[player_name]
-    # print(players)
-    if player["player_currency"]<10:
+    # print(player)
+    # print(loot_box_list[box_chosen])
+    
+    if player["player_currency"]<loot_box_list[box_chosen-1][1]:
         print("Not enough currency, check if you can sell something")
-                
     else:
-        player["player_currency"]-=10
-        loot_type = random.choices(loot_classes, [60, 25, 10, 5], k=1)[0]
-        # print(loot_type)
+        # player["player_currency"]-=10
+        match box_chosen:
+            case 1:
+                loot_type = random.choices(loot_classes, [70, 23, 6, 1], k=1)[0]
+                print(loot_type)
+                
+            case 2:
+                loot_type = random.choices(loot_classes, [40, 42, 15, 3], k=1)[0]
+                
+            case 3:
+                loot_type = random.choices(loot_classes, [15, 35, 40, 10], k=1)[0]
+               
+            case 4:
+                loot_type = random.choices(loot_classes, [0, 15, 50, 35], k=1)[0]
+               
+            case _:
+                print("Enter a valid number.(1-4)")
+                pass
+        chosen_price = list(loot_boxes.values())[box_chosen-1]
+        print(f'Chosen lootboxprice: {chosen_price}')
+        player["player_currency"]-= list(loot_boxes.values())[box_chosen-1]
         loot_items = items[loot_type].keys()
         loot_item_chosen = random.choice(list(loot_items))
         print(f'loot_item_chosen: {loot_item_chosen}')
         print(f'currency remaining: {player["player_currency"]}')
-
         # print(player["inventory"])
         player_inventory = player["inventory"]
         for item in player_inventory.keys():
@@ -57,6 +78,7 @@ def loot(players, player_name):
             player_inventory[loot_item_chosen]=(current_loot)
             # print(player_inventory.items())
     return players
+    
 
 def sell(players, player_name):
     player = players[player_name]
