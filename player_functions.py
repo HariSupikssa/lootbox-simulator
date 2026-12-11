@@ -37,11 +37,17 @@ def loot(players, player_name):
     loot_boxes = {'Free' : 0, 'Standard' : 20, 'Deluxe' : 50, 'Artisian' : 90}
     loot_box_list = list(loot_boxes.items())
     print(loot_boxes)
-    box_chosen = int(input("Choose the loot box to open:"))
+    while True:
 
-    if not box_chosen in range(1, 5):
-        print("Choose a valid lootbox")
-        return players
+        box_chosen = int(input("Choose the loot box to open:"))
+        if not box_chosen in range(1, 5):
+            print("Choose a valid lootbox")
+        else:
+            break
+
+    # if not box_chosen in range(1, 5):
+    #     print("Choose a valid lootbox")
+    #     return players
 
     player = players[player_name]
     # print(player)
@@ -51,22 +57,13 @@ def loot(players, player_name):
         print("Not enough currency, check if you can sell something")
     else:
         # player["player_currency"]-=10
-        match box_chosen:
-            case 1:
-                loot_type = random.choices(loot_classes, [70, 23, 6, 1], k=1)[0]
-                print(loot_type)
-                
-            case 2:
-                loot_type = random.choices(loot_classes, [40, 42, 15, 3], k=1)[0]
-                
-            case 3:
-                loot_type = random.choices(loot_classes, [15, 35, 40, 10], k=1)[0]
-               
-            case 4:
-                loot_type = random.choices(loot_classes, [0, 15, 50, 35], k=1)[0]
-               
-            case _:
-                print("Enter a valid number.(1-4)")
+        loot_probability = {
+            1:[70, 23, 6, 1],
+            2:[40, 42, 15, 3],
+            3:[15, 35, 40, 10],
+            4:[0, 15, 50, 35]}
+        loot_type = random.choices(loot_classes, loot_probability[box_chosen], k=1)[0]
+
         chosen_price = list(loot_boxes.values())[box_chosen-1]
         print(f'Chosen lootboxprice: {chosen_price}')
         player["player_currency"]-= list(loot_boxes.values())[box_chosen-1]
