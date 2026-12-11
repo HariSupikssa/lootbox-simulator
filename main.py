@@ -1,3 +1,5 @@
+import sys
+
 import player_functions
 
 players = {
@@ -28,10 +30,10 @@ players = {
         
 }
 play_game = int(input("\nPlay game(choose 1 or 2)\n1.Yes\n2.No\n"))
-player_Choice = True if play_game==1 else False
+player_Choice = play_game
 if not player_Choice:
     print("Byee")
-    exit()
+    sys.exit()
 players, player_name = player_functions.load_game(players, player_Choice)
 # print(f'Player name: {player_name}')
     

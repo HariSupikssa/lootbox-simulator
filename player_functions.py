@@ -1,9 +1,12 @@
-from inventory import loot_classes, items
 import random
 
+import sys 
+
+from inventory import items, loot_classes
+
+
+
 def load_game(players, player_Choice):
-    # play_game = (input("\nPlay game(Type Y/N)\n1.Yes\n2.No\n"))
-    # player_Choice = True if play_game.upper()=='Y' else False
     if player_Choice:
         print("Choose 1 or 2\n1. New player\n2. Load game\n")
         old_or_new_player = int(input())
@@ -13,15 +16,15 @@ def load_game(players, player_Choice):
                 player_name = input("Please enter your name:\t").strip()
                 if not player_name:
                     print("Name can't be empty")
-                elif player_name in players.keys() or player_name=="":
-                    print(f'Username already exists, choose another one.')
+                elif player_name in list(players.keys()) or player_name=="":
+                    print('Username already exists, choose another one.')
                 else:
                     break
             players.update({player_name:{"player_currency": 100, "inventory":{}}})
             print(f'Welcome {player_name}!')
             # print(players)
         else:
-            player_count = 0 #list the player names
+            # player_count = 0 #list the player names
             for index, name in enumerate(players.keys(), start =1):
                 print(f"{index}. {name}")
             
@@ -64,7 +67,6 @@ def loot(players, player_name):
                
             case _:
                 print("Enter a valid number.(1-4)")
-                pass
         chosen_price = list(loot_boxes.values())[box_chosen-1]
         print(f'Chosen lootboxprice: {chosen_price}')
         player["player_currency"]-= list(loot_boxes.values())[box_chosen-1]
@@ -74,7 +76,7 @@ def loot(players, player_name):
         print(f'currency remaining: {player["player_currency"]}')
         # print(player["inventory"])
         player_inventory = player["inventory"]
-        for item in player_inventory.keys():
+        for item in list(player_inventory.keys()):
             if item == loot_item_chosen:
                 player_inventory[item]["quantity"]+=1
                 break
@@ -93,24 +95,46 @@ def loot(players, player_name):
 
 def sell(players, player_name):
     player = players[player_name]
-    print(f'{player_name}\nCurrency: {player["player_currency"]}')
-    print('Item name\tPrice\tRarity\tQuantity')
-    for item, item_properties in list(player["inventory"].items()):
-        if item_properties.get("quantity")>1:
-            print(f'{item}\t', end = "")
-            for item_property in list(item_properties.values()):
-                print(f'{item_property}\t', end = "")
-            print()
-    print("selling duplicates")
-    for item, item_properties in list(player["inventory"].items()):
-        item_quantity = item_properties.get("quantity")
-        if item_quantity>1:
-            player["player_currency"] += (item_quantity-1)*item_properties.get("price")
-            player["inventory"][item]["quantity"]= 1
-            print(f'{item}\t', end = "")
-            for item_property in list(item_properties.values()):
-                print(f'{item_property}\t', end = "")
-            print()
+
+    view(player, player_name)
+    item_to_sell = {}
+    while True:
+        
+        inventory = player["inventory"]
+        artifact_to_sell = input("Enter the item name to sell:")
+        if artifact_to_sell == "quit":
+            break
+        while True:
+            if artifact_to_sell in list(inventory.keys()):
+                artifact_quantity = inventory[artifact_to_sell]["quantity"]
+                break
+                
+            else:
+                print('Invalid name')
+
+        while True:
+            artifact_quantity_to_sell = int(input('Enter quantity to sell'))
+            if artifact_quantity_to_sell not in range(1, artifact_quantity+1):
+                print('Choose a valid quantity')
+            else:
+                break
+        item_to_sell[artifact_to_sell] = {"quantity": artifact_quantity_to_sell, "price": inventory[artifact_to_sell]["price"]}
+    print(item_to_sell)
+    print('Chosen Items to sell:')
+    print('Item name\tTotalPrice\tQuantity')
+    for item, item_properties in list(item_to_sell.items()):
+        print(f'{item}\t{item_properties["price"]*item_properties["quantity"]}\t{item_properties["quantity"]}')
+
+    confirm_sell = int(input("Confirm selling. (Choose 1 or 2)\n1. Yes\n2. No\n"))
+    if confirm_sell==1:
+        for item, item_properties in list(item_to_sell.items()):
+            if item_properties["quantity"] == player["inventory"][item]["quantity"]:
+                player["inventory"].pop(item)
+                
+            else:
+                player["inventory"][item]["quantity"] -= item_properties["quantity"]
+            player["player_currency"] += item_properties["price"]*item_properties["quantity"]
+    
     return players
     
 def view(player, player_name):
