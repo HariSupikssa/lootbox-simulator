@@ -16,7 +16,7 @@ def load_game(players, player_Choice):
                 player_name = input("Please enter your name:\t").strip()
                 if not player_name:
                     print("Name can't be empty")
-                elif player_name in list(players.keys()) or player_name=="":
+                elif player_name in players:
                     print('Username already exists, choose another one.')
                 else:
                     break
@@ -45,10 +45,6 @@ def loot(players, player_name):
         else:
             break
 
-    # if not box_chosen in range(1, 5):
-    #     print("Choose a valid lootbox")
-    #     return players
-
     player = players[player_name]
     # print(player)
     # print(loot_box_list[box_chosen])
@@ -73,20 +69,15 @@ def loot(players, player_name):
         print(f'currency remaining: {player["player_currency"]}')
         # print(player["inventory"])
         player_inventory = player["inventory"]
-        for item in list(player_inventory.keys()):
-            if item == loot_item_chosen:
-                player_inventory[item]["quantity"]+=1
-                break
+        if loot_item_chosen in player_inventory:
+            player_inventory[loot_item_chosen]["quantity"]+=1
         else:
-            current_loot={
+            player_inventory[loot_item_chosen]={
                 "price": items[loot_type][loot_item_chosen],
                 "rarity" :loot_type,
                 "quantity" : 1
             }
-            for key, value in list(current_loot.items()):
-                print(f'{key}:{value}')
-            player_inventory[loot_item_chosen]=(current_loot)
-            # print(player_inventory.items())
+        # print(player_inventory.items())
     return players
     
 
@@ -98,23 +89,24 @@ def sell(players, player_name):
     while True:
         
         inventory = player["inventory"]
-        artifact_to_sell = input("Enter the item name to sell:")
-        if artifact_to_sell == "quit":
-            break
+        
         while True:
-            if artifact_to_sell in list(inventory.keys()):
+            artifact_to_sell = input("Enter the item name to sell:")
+            if artifact_to_sell == "quit":
+                return players
+            elif artifact_to_sell in inventory:
                 artifact_quantity = inventory[artifact_to_sell]["quantity"]
-                break
-                
+                while True:
+                    artifact_quantity_to_sell = int(input('Enter quantity to sell'))
+                    if artifact_quantity_to_sell not in range(1, artifact_quantity+1):
+                        print('Choose a valid quantity')
+                    else:
+                        break                                                       
+                break   
             else:
                 print('Invalid name')
 
-        while True:
-            artifact_quantity_to_sell = int(input('Enter quantity to sell'))
-            if artifact_quantity_to_sell not in range(1, artifact_quantity+1):
-                print('Choose a valid quantity')
-            else:
-                break
+        
         item_to_sell[artifact_to_sell] = {"quantity": artifact_quantity_to_sell, "price": inventory[artifact_to_sell]["price"]}
     print(item_to_sell)
     print('Chosen Items to sell:')
