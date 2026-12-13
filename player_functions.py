@@ -8,29 +8,38 @@ from inventory import items, loot_classes
 
 def load_game(players, player_Choice):
     if player_Choice:
-        print("Choose 1 or 2\n1. New player\n2. Load game\n")
-        old_or_new_player = int(input())
-        
-        if old_or_new_player==1:
-            while True:
-                player_name = input("Please enter your name:\t").strip()
-                if not player_name:
-                    print("Name can't be empty")
-                elif player_name in players:
-                    print('Username already exists, choose another one.')
+        while True:
+            print("Choose 1 or 2\n1. New player\n2. Load game\n")
+            old_or_new_player = int(input())
+            if old_or_new_player ==2 :
+                if not players:
+                    print("No players found, please create a new player")
                 else:
+                    while True:
+                        for index, name in enumerate(players.keys(), start =1):
+                            print(f"{index}. {name}")
+
+                        choose_player = int(input("Choose player:"))
+                        if choose_player in range(1, len(players)+1):
+                            player_name = list(players.keys())[choose_player-1]
+                            print(f'Welcome back {player_name}!')
+                            break
+                        else:
+                            print("Invalid player choice.")
                     break
-            players.update({player_name:{"player_currency": 100, "inventory":{}}})
-            print(f'Welcome {player_name}!')
-            # print(players)
-        else:
-            # player_count = 0 #list the player names
-            for index, name in enumerate(players.keys(), start =1):
-                print(f"{index}. {name}")
-            
-            choose_player = int(input("Choose player:"))
-            player_name = list(players.keys())[choose_player-1]
-            print(f'Welcome back {player_name}!')
+
+            elif old_or_new_player==1:
+                while True:
+                    player_name = input("Please enter your name:\t").strip()
+                    if not player_name:
+                        print("Name can't be empty")
+                    elif player_name in players:
+                        print('Username already exists, choose another one.')
+                    else:
+                        break
+                players.update({player_name:{"player_currency": 100, "inventory":{}}})
+                print(f'Welcome {player_name}!')
+ 
         return [players, player_name]
 
 def loot(players, player_name):
