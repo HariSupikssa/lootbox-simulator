@@ -1,27 +1,57 @@
 {
-    "Aled": {
-        "player_currency" : 100,
-        "inventory":
-            {
-                "Frost Blade":
-                    {
-                        "price": 60,
-                        "rarity": "Epic",
-                        "quantity": 5
-                    }
-            }
-          },
-    "January": {
-            "player_currency" : 100,
-            "inventory":
-                {
-                    "Frost Blade":
-                        {
-                            "price": 60,
-                            "rarity": "Epic",
-                            "quantity": 2
-                        }
-                }
-              }
-        
+	"Aled": {
+		"player_currency": 100,
+		"inventory": {
+			"Frost Blade": {
+				"price": 60,
+				"rarity": "Epic",
+				"quantity": 5
+			}
+		}
+	},
+	"January": {
+		"player_currency": 100,
+		"inventory": {
+			"Frost Blade": {
+				"price": 60,
+				"rarity": "Epic",
+				"quantity": 2
+			}
+		}
+	},
+	"Felix": {
+		"player_currency": 21,
+		"inventory": {
+			"Leather Boots": {
+				"price": 6,
+				"rarity": "Common",
+				"quantity": 1
+			},
+			"Wooden Shield": {
+				"price": 5,
+				"rarity": "Common",
+				"quantity": 1
+			},
+			"Knight Armor": {
+				"price": 18,
+				"rarity": "Rare",
+				"quantity": 1
+			},
+			"Shadow Cloak": {
+				"price": 40,
+				"rarity": "Epic",
+				"quantity": 1
+			},
+			"Frost Blade": {
+				"price": 60,
+				"rarity": "Epic",
+				"quantity": 1
+			},
+			"Healing Herb": {
+				"price": 3,
+				"rarity": "Common",
+				"quantity": 1
+			}
+		}
+	}
 }

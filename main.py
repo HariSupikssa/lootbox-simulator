@@ -1,7 +1,7 @@
 import sys
 
 import player_functions
-from player_data import load_players
+from player_data import load_players, save_players
 
 if __name__ == '__main__':  
     play_game = int(input("\nPlay game(choose 1 or 2)\n1.Yes\n2.No\n"))
@@ -11,6 +11,7 @@ if __name__ == '__main__':
         sys.exit()
     players = load_players()
     players, player_name = player_functions.load_game(players, player_Choice)
+    save_players(players)
     if player_name is None:
         sys.exit()
     # print(f'Player name: {player_name}')
@@ -34,3 +35,4 @@ if __name__ == '__main__':
                 player_Choice=False
             case _:
                 print("Choose a valid option.")
+        save_players(players)
