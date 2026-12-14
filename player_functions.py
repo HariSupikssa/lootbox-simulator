@@ -14,11 +14,15 @@ def load_game(players, player_Choice):
             if old_or_new_player ==2 :
                 if not players:
                     print("No players found, please create a new player")
-                else:
+                    continue
+                print("Choose 1 or 2\n1. Select player\n2. Delete player\n3. Back")
+                select_or_delete = int(input())
+                if select_or_delete == 3:
+                    continue
+                for index, name in enumerate(players.keys(), start =1):
+                     print(f"{index}. {name}")
+                if select_or_delete == 1:
                     while True:
-                        for index, name in enumerate(players.keys(), start =1):
-                            print(f"{index}. {name}")
-
                         choose_player = int(input("Choose player:"))
                         if choose_player in range(1, len(players)+1):
                             player_name = list(players.keys())[choose_player-1]
@@ -27,20 +31,48 @@ def load_game(players, player_Choice):
                         else:
                             print("Invalid player choice.")
                     break
+                elif select_or_delete == 2:
+                    player_to_delete = input('Enter player name to delete:')
+                    if player_to_delete in players:
+                        players.pop(player_to_delete)
+                        print('Player deleted')
+                
+    # if player_Choice:
+    #     while True:
+    #         print("Choose 1 or 2\n1. New player\n2. Load game\n")
+    #         old_or_new_player = int(input())
+    #         if old_or_new_player ==2 :
+    #             if not players:
+    #                 print("No players found, please create a new player")
+    #             else:
+    #                 while True:
+    #                     for index, name in enumerate(players.keys(), start =1):
+    #                         print(f"{index}. {name}")
 
-            elif old_or_new_player==1:
-                while True:
-                    player_name = input("Please enter your name:\t").strip()
-                    if not player_name:
-                        print("Name can't be empty")
-                    elif player_name in players:
-                        print('Username already exists, choose another one.')
-                    else:
-                        break
-                players.update({player_name:{"player_currency": 100, "inventory":{}}})
-                print(f'Welcome {player_name}!')
+    #                     choose_player = int(input("Choose player:"))
+    #                     if choose_player in range(1, len(players)+1):
+    #                         player_name = list(players.keys())[choose_player-1]
+    #                         print(f'Welcome back {player_name}!')
+    #                         break
+    #                     else:
+    #                         print("Invalid player choice.")
+    #                 break
+
+    #         elif old_or_new_player==1:
+    #             while True:
+    #                 player_name = input("Please enter your name:\t").strip()
+    #                 if not player_name:
+    #                     print("Name can't be empty")
+    #                 elif player_name in players:
+    #                     print('Username already exists, choose another one.')
+    #                 else:
+    #                     break
+    #             players.update({player_name:{"player_currency": 100, "inventory":{}}})
+    #             print(f'Welcome {player_name}!')
  
         return [players, player_name]
+    else:
+        return [players, None]
 
 def loot(players, player_name):
     loot_boxes = {'Free' : 0, 'Standard' : 20, 'Deluxe' : 50, 'Artisian' : 90}
