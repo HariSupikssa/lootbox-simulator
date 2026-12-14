@@ -1,0 +1,27 @@
+{
+    "Aled": {
+        "player_currency" : 100,
+        "inventory":
+            {
+                "Frost Blade":
+                    {
+                        "price": 60,
+                        "rarity": "Epic",
+                        "quantity": 5
+                    }
+            }
+          },
+    "January": {
+            "player_currency" : 100,
+            "inventory":
+                {
+                    "Frost Blade":
+                        {
+                            "price": 60,
+                            "rarity": "Epic",
+                            "quantity": 2
+                        }
+                }
+              }
+        
+}
