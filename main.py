@@ -3,10 +3,20 @@ import sys
 import player_functions
 from player_data import load_players, save_players
 
-if __name__ == '__main__':  
-    play_game = int(input("\nPlay game(choose 1 or 2)\n1.Yes\n2.No\n"))
+if __name__ == '__main__': 
+    while True:
+        try: 
+            play_game = int(input("\nPlay game(choose 1 or 2)\n1.Yes\n2.No\n"))
+        except ValueError:
+            print("Invalid input, please enter a number.")
+            continue
+        else:
+            if not play_game in [1, 2]:
+                print("Invalid input, please enter 1 or 2.")
+                continue
+            break
     player_Choice = play_game
-    if not player_Choice:
+    if player_Choice == 2:
         print("Byee")
         sys.exit()
     players = load_players()
@@ -17,12 +27,13 @@ if __name__ == '__main__':
     # print(f'Player name: {player_name}')
         
     while player_Choice:
-        
-        if not player_Choice:
-            break
-        optionsLootOrSell = int(input("Would you like to\n1. Loot\n2. Sell\n3. View\n4. Quit\n"))
+        try:
+            optionsLootOrSell = int(input("Would you like to\n1. Loot\n2. Sell\n3. View\n4. Quit\n"))
+        except ValueError:
+            print("Invalid input, please enter a number.")
+            continue
         player = players[player_name]
-        print(f'currency remaining: {player["player_currency"]}')
+        # print(f'Currency remaining: {player["player_currency"]}')
         
         match optionsLootOrSell:
             case 1:

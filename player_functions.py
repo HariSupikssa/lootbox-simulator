@@ -1,14 +1,17 @@
 import random
 
-import sys 
-
 from inventory import items, loot_classes
+
 
 def load_game(players, player_Choice):
     if player_Choice:
         while True:
-            print("Choose 1 or 2\n1. New player\n2. Load game\n")
-            old_or_new_player = int(input())
+            try:
+                print("Choose 1 or 2\n1. New player\n2. Load game\n")
+                old_or_new_player = int(input())
+            except ValueError:
+                print("Invalid input, please enter a number.")
+                continue
             if old_or_new_player ==2 :
                 if not players:
                     print("No players found, please create a new player")
@@ -56,8 +59,11 @@ def loot(players, player_name):
     # loot_box_list = list(loot_boxes.items())
     print(loot_boxes)
     while True:
-
-        box_chosen = int(input("Choose the loot box to open:"))
+        try:
+            box_chosen = int(input("Choose the loot box to open:"))
+        except ValueError:
+            print("Invalid input, please enter a number.")
+            continue
         if not box_chosen in range(1, 5):
             print("Choose a valid lootbox")
         else:
@@ -122,8 +128,11 @@ def sell(players, player_name):
             print('Item name\tTotalPrice\tQuantity')
             for item, item_properties in item_to_sell.items():
                 print(f'{item}\t{item_properties["price"]*item_properties["quantity"]}\t{item_properties["quantity"]}')
-
-            confirm_sell = int(input("Confirm selling. (Choose 1 or 2)\n1. Yes\n2. No\n"))
+            try:
+                confirm_sell = int(input("Confirm selling. (Choose 1 or 2)\n1. Yes\n2. No\n"))
+            except ValueError:
+                print("Invalid input, please enter a number.")
+                continue
             if confirm_sell==1:
                 for item, item_properties in list(item_to_sell.items()):
                     if item_properties["quantity"] == player["inventory"][item]["quantity"]:
@@ -140,7 +149,11 @@ def sell(players, player_name):
             continue
         artifact_quantity = inventory[artifact_to_sell]["quantity"]
         while True:
-            artifact_quantity_to_sell = int(input('Enter quantity to sell'))
+            try:
+                artifact_quantity_to_sell = int(input('Enter quantity to sell'))
+            except ValueError:
+                print("Invalid input, please enter a number.")
+                continue
             if artifact_quantity_to_sell not in range(1, artifact_quantity+1):
                 print('Choose a valid quantity')
                 continue

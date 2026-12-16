@@ -8,5 +8,5 @@ def  load_players():
     return players
 
 def save_players(players):
-    with open('data\players.json', 'w') as file:
+    with open(filepath, 'w') as file:
         players = json.dump(players, file)
